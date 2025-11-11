@@ -112,6 +112,18 @@ async function initializeMCPServer(): Promise<McpServer> {
     }
   );
 
+  // Register get_order_details tool
+  server.tool(
+    "get_order_details",
+    "Get order details by order ID",
+    {
+      orderId: z.string().describe("The order ID to retrieve details for"),
+    },
+    async (args) => {
+      return await handleGetOrderDetails(args as { orderId: string });
+    }
+  );
+
   mcpServerInstance = server;
   return server;
 }
@@ -252,6 +264,20 @@ export async function handleMCPRequest(req: Request, res: Response) {
             required: ["storeId", "orderIntentId", "items", "email", "shippingAddress", "paymentProof"],
           },
         },
+        {
+          name: "get_order_details",
+          description: "Get order details by order ID",
+          inputSchema: {
+            type: "object",
+            properties: {
+              orderId: {
+                type: "string",
+                description: "The order ID to retrieve details for",
+              },
+            },
+            required: ["orderId"],
+          },
+        },
       ];
 
       jsonRpcResponse = {
@@ -285,6 +311,10 @@ export async function handleMCPRequest(req: Request, res: Response) {
         case "finalize_checkout":
           console.log(`[${requestId}] → Calling handleFinalizeCheckout...`);
           toolResult = await handleFinalizeCheckout(toolArgs);
+          break;
+        case "get_order_details":
+          console.log(`[${requestId}] → Calling handleGetOrderDetails...`);
+          toolResult = await handleGetOrderDetails(toolArgs);
           break;
         default:
           throw new Error(`Unknown tool: ${toolName}`);
@@ -527,5 +557,26 @@ async function handleFinalizeCheckout(args: any): Promise<any> {
     error: "Unexpected response from checkout finalization",
     status: result.status,
     details: result.data,
+  };
+}
+
+/**
+ * Handler: Get order details
+ */
+async function handleGetOrderDetails(args: any): Promise<any> {
+  const orderId = String(args.orderId);
+  const result = await callBackendAPI(`/x402/orders/${orderId}`);
+
+  if (result.status !== 200) {
+    return {
+      error: "Failed to fetch order details",
+      status: result.status,
+      details: result.data,
+    };
+  }
+
+  return {
+    success: true,
+    order: result.data,
   };
 }

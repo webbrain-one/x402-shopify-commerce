@@ -200,13 +200,6 @@ export async function handleCheckout(req: Request, res: Response) {
       const taxNum = 0; // placeholder
       let totalNum = subtotalNum + shippingNum + taxNum;
 
-      // TESTING: Divide by 100 for testing purposes
-      console.log(`[${requestId}] 🧪 TESTING MODE: Dividing amounts by 100`);
-      subtotalNum = subtotalNum / 100;
-      totalNum = totalNum / 100;
-      console.log(`[${requestId}]   - Original subtotal: ${subtotalNum * 100}, Test subtotal: ${subtotalNum}`);
-      console.log(`[${requestId}]   - Original total: ${totalNum * 100}, Test total: ${totalNum}`);
-
       const currency = store.currency || (rows?.[0]?.currency ?? "USD");
       const amounts: Amounts = {
         subtotal: toCentsStr(subtotalNum),
@@ -216,7 +209,7 @@ export async function handleCheckout(req: Request, res: Response) {
         currency,
       };
 
-      console.log(`[${requestId}] ✓ Amounts calculated (after /100):`, amounts);
+      console.log(`[${requestId}] ✓ Amounts calculated:`, amounts);
 
       // Create orderIntent with 15-minute expiry
       const id = `oi_${crypto.randomUUID().slice(0, 8)}`;
@@ -627,6 +620,9 @@ export async function handleCheckout(req: Request, res: Response) {
           payment: {
             verified: true,
             txHash: txHash || "unknown",
+          },
+          delivery: {
+            estimatedTime: "expected in 7 days",
           },
         });
       } catch (shopifyErr: any) {

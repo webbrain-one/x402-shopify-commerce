@@ -8,6 +8,7 @@ import { handleGetOrders } from "./api/x402-orders";
 import { handleListStores } from "./api/x402-stores";
 import { handleListStoreProducts } from "./api/x402-store-products";
 import { handleCheckout } from "./api/x402-checkout";
+import { handleGetOrderDetails } from "./api/x402-order-details";
 import { handleMCPRequest } from "./api/mcp-handler";
 
 const app = express();
@@ -51,6 +52,7 @@ app.get("/x402/stores/:storeId/orders", handleGetOrders);
 
 // Checkout
 app.post("/x402/checkout", handleCheckout);
+app.get("/x402/orders/:orderId", handleGetOrderDetails);
 
 // MCP Agent Server
 app.post("/mcp", handleMCPRequest);
