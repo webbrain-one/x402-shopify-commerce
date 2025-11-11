@@ -8,6 +8,7 @@ import { handleGetOrders } from "./api/x402-orders";
 import { handleListStores } from "./api/x402-stores";
 import { handleListStoreProducts } from "./api/x402-store-products";
 import { handleCheckout } from "./api/x402-checkout";
+import { handleMCPRequest } from "./api/mcp-handler";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -50,6 +51,9 @@ app.get("/x402/stores/:storeId/orders", handleGetOrders);
 
 // Checkout
 app.post("/x402/checkout", handleCheckout);
+
+// MCP Agent Server
+app.post("/mcp", handleMCPRequest);
 
 // Start server
 app.listen(PORT, () => {
