@@ -348,17 +348,34 @@ export async function handleCheckout(req: Request, res: Response) {
     }
     console.log(`[${requestId}] ✓ Order intent status is valid (pending, not paid)`);
 
-    // Validate request body matches intent (prevent cart tampering)
-    console.log(`[${requestId}] 🔎 Validating request body against intent...`);
-    if (!validateOrderIntentMatch(intent, body)) {
-      console.error(`[${requestId}] ❌ Request body does not match original intent`);
-      console.error(`[${requestId}] Expected items:`, intent.items);
-      console.error(`[${requestId}] Provided items:`, items);
+    // Validate that items match intent (prevent cart tampering)
+    console.log(`[${requestId}] 🔎 Validating items against intent...`);
+
+    // Simple items validation - check that product IDs and quantities match
+    const intentItems = (intent.items || []) as any[];
+    const bodyItems = items || [];
+
+    if (intentItems.length !== bodyItems.length) {
+      console.error(`[${requestId}] ❌ Item count mismatch. Expected ${intentItems.length}, got ${bodyItems.length}`);
       return res.status(400).json({
-        error: "Request body does not match original order intent",
+        error: "Item count does not match original order intent",
       });
     }
-    console.log(`[${requestId}] ✓ Request body matches intent - cart not tampered`);
+
+    // Check each item matches
+    for (let i = 0; i < intentItems.length; i++) {
+      if (intentItems[i].productId !== bodyItems[i].productId ||
+          intentItems[i].quantity !== bodyItems[i].quantity) {
+        console.error(`[${requestId}] ❌ Item mismatch at index ${i}`);
+        console.error(`[${requestId}] Expected:`, intentItems[i]);
+        console.error(`[${requestId}] Got:`, bodyItems[i]);
+        return res.status(400).json({
+          error: "Items do not match original order intent",
+        });
+      }
+    }
+
+    console.log(`[${requestId}] ✓ Items match intent - cart not tampered`);
 
     // ============================================================
     // Use x402 middleware to verify payment

@@ -1,6 +1,10 @@
 import express from "express";
 import cors from "cors";
+import { configDotenv } from "dotenv";
 import { handleMCPPaymentRequest } from "./api/mcp-payment-handler";
+
+// Load environment variables
+configDotenv();
 
 const app = express();
 const PORT = process.env.PAYMENT_SERVER_PORT || 3002;

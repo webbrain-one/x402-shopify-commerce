@@ -7,13 +7,10 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "dev:payment": "tsx watch src/payment-server.ts",
+    "dev:payment": "tsx watch src/payment-service.ts",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:payment\"",
-    "checkout": "tsx watch src/scripts/x402-checkout-test.ts",
-    "mcp-test": "tsx src/scripts/mcp-test.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "start:payment": "node dist/payment-server.js",
     "lint": "eslint src --ext .ts",
     "type-check": "tsc --noEmit"
   },
