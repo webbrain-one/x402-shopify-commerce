@@ -7,6 +7,7 @@ import { handleGetOrderIntents } from "./api/x402-order-intents";
 import { handleGetOrders } from "./api/x402-orders";
 import { handleListStores } from "./api/x402-stores";
 import { handleListStoreProducts } from "./api/x402-store-products";
+import { handleCheckout } from "./api/x402-checkout";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -46,6 +47,9 @@ app.get("/x402/stores", handleListStores);
 app.get("/x402/stores/:storeId/products", handleListStoreProducts);
 app.get("/x402/stores/:storeId/order-intents", handleGetOrderIntents);
 app.get("/x402/stores/:storeId/orders", handleGetOrders);
+
+// Checkout
+app.post("/x402/checkout", handleCheckout);
 
 // Start server
 app.listen(PORT, () => {
