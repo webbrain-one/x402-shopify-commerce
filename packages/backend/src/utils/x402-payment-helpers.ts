@@ -80,12 +80,12 @@ export function isOrderIntentExpired(expiresAt: string | null): boolean {
 }
 
 /**
- * Decodes and parses X-PAYMENT header (base64)
+ * Parses X-PAYMENT header (plain JSON, not base64)
  */
 export function parsePaymentHeader(headerValue: string): any {
   try {
-    const decoded = Buffer.from(headerValue, "base64").toString("utf-8");
-    return JSON.parse(decoded);
+    // Try to parse as plain JSON first
+    return JSON.parse(headerValue);
   } catch (e) {
     throw new Error("Invalid X-PAYMENT header format");
   }

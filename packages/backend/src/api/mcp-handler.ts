@@ -495,13 +495,9 @@ async function handleFinalizeCheckout(args: any): Promise<any> {
     clientReferenceId: `agent_${Date.now()}`,
   };
 
-  // Encode payment proof in X-PAYMENT header (base64)
-  const paymentProofB64 = Buffer.from(JSON.stringify(paymentProof)).toString(
-    "base64"
-  );
-
+  // Send payment proof in X-PAYMENT header as JSON (not base64)
   const result = await callBackendAPI("/x402/checkout", "POST", checkoutBody, {
-    "X-PAYMENT": paymentProofB64,
+    "X-PAYMENT": JSON.stringify(paymentProof),
   });
 
   if (result.status === 200) {

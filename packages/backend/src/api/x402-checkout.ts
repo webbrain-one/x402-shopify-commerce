@@ -408,7 +408,7 @@ export async function handleCheckout(req: Request, res: Response) {
         // Call the middleware
         console.log(`[${requestId}] 🚀 Creating x402 requirePayment middleware...`);
         const middlewareHandler = x402Server.requirePayment({
-          amount: intent.total_amount,
+          amount: String(intent.total_amount),
           token: "USDC",
         });
         console.log(`[${requestId}] ✓ Middleware handler created`);
@@ -552,7 +552,7 @@ export async function handleCheckout(req: Request, res: Response) {
             verified_at: new Date().toISOString(),
             verification_status: "verified",
             payment_tx_hash: txHash,
-            payment_header_b64: Buffer.from(xPaymentHeader).toString("base64"),
+            payment_header_b64: xPaymentHeader,
           })
           .eq("id", orderIntentId);
 

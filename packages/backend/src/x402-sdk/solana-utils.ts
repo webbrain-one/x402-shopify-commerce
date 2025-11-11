@@ -34,7 +34,7 @@ import {
     },
     devnet: {
       SOL: "So11111111111111111111111111111111111111112",
-      USDC: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU", // USDC Devnet
+      USDC: "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr", // USDC Devnet
       USDT: "EJwZgeZrdC8TXTQbQBoL6bfuAnFUUy1PVCMB4DYPzVaS",
     },
     testnet: {
