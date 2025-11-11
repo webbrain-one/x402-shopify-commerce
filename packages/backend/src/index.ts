@@ -5,6 +5,8 @@ import { handleCreateStore } from "./api/create-store";
 import { handleUpsertStoreProducts } from "./api/upsert-store-products";
 import { handleGetOrderIntents } from "./api/x402-order-intents";
 import { handleGetOrders } from "./api/x402-orders";
+import { handleListStores } from "./api/x402-stores";
+import { handleListStoreProducts } from "./api/x402-store-products";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -40,10 +42,12 @@ app.post("/api/stores", handleCreateStore);
 app.post("/api/stores/:storeId/products", handleUpsertStoreProducts);
 
 // x402 Agent APIs
+app.get("/x402/stores", handleListStores);
+app.get("/x402/stores/:storeId/products", handleListStoreProducts);
 app.get("/x402/stores/:storeId/order-intents", handleGetOrderIntents);
 app.get("/x402/stores/:storeId/orders", handleGetOrders);
 
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
-  });
+});
