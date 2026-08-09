@@ -1,3 +1,5 @@
+
+
 # x402 Shopify Commerce - Agent-Ready Stores in 2 Minutes
 
 Make any Shopify store agent-ready with HTTP 402 Payment Required protocol. Enable AI agents to discover products, place orders, and pay with USDC on Solana - all natively integrated with your Shopify dashboard.
@@ -187,7 +189,7 @@ Update your LLM chat client to use the ngrok URLs:
 ## Technology Stack
 
 ### Frontend
-- Next.js 14 (TypeScript)
+- Next.js 16 (TypeScript)
 - Tailwind CSS
 - React Hooks
 - Lucide Icons
